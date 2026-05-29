@@ -18,17 +18,18 @@ import {
   dadosParticipanteSchema,
   type DadosParticipanteForm,
 } from '../schemas/inscricao';
-import { formatarCPF, formatarTelefone } from '../utils/formatters';
+import { apenasDigitos, formatarCPF, formatarTelefone } from '../utils/formatters';
 
 export function Etapa1Dados() {
   const navigate = useNavigate();
-  const { dados, salvarDados, avancar } = useInscricao();
+  const { dados, inscricoes, salvarDados, avancar } = useInscricao();
   const primeiroCampoRef = useRef<HTMLInputElement | null>(null);
 
   const {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<DadosParticipanteForm>({
     resolver: zodResolver(dadosParticipanteSchema),
@@ -46,6 +47,23 @@ export function Etapa1Dados() {
   }, []);
 
   const aoEnviar = (valores: DadosParticipanteForm) => {
+    const cpfDigitado = apenasDigitos(valores.cpf);
+    const cpfJaCadastrado = inscricoes.some(
+      (inscricao) => apenasDigitos(inscricao.cpf) === cpfDigitado,
+    );
+
+    if (cpfJaCadastrado) {
+      setError(
+        'cpf',
+        {
+          type: 'duplicate',
+          message: 'Este CPF já possui uma inscrição cadastrada.',
+        },
+        { shouldFocus: true },
+      );
+      return;
+    }
+
     salvarDados(valores);
     avancar();
     navigate('/etapa-2');
