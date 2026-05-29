@@ -30,6 +30,9 @@
 }
 
 .editar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   background: none;
   border: none;
   color: var(--cor-primaria);

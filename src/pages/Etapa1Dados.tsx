@@ -1,6 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useRef } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { FaArrowRight } from 'react-icons/fa6';
+import {
+  HiOutlineEnvelope,
+  HiOutlineIdentification,
+  HiOutlinePhone,
+  HiOutlineUser,
+} from 'react-icons/hi2';
 import { useNavigate } from 'react-router-dom';
 
 import { Button } from '../components/Button';
@@ -53,7 +60,12 @@ export function Etapa1Dados() {
       rodape={
         <>
           <span />
-          <Button type="submit" form="form-etapa-1" carregando={isSubmitting}>
+          <Button
+            type="submit"
+            form="form-etapa-1"
+            carregando={isSubmitting}
+            iconeDireita={<FaArrowRight />}
+          >
             Continuar
           </Button>
         </>
@@ -69,6 +81,7 @@ export function Etapa1Dados() {
           label="Nome completo"
           placeholder="Ex.: Maria da Silva"
           autoComplete="name"
+          iconeEsquerda={<HiOutlineUser />}
           erro={errors.nomeCompleto?.message}
           {...restNome}
           ref={(el) => {
@@ -82,6 +95,7 @@ export function Etapa1Dados() {
           type="email"
           placeholder="voce@exemplo.com"
           autoComplete="email"
+          iconeEsquerda={<HiOutlineEnvelope />}
           erro={errors.email?.message}
           {...register('email')}
         />
@@ -95,6 +109,7 @@ export function Etapa1Dados() {
               placeholder="(11) 99999-9999"
               autoComplete="tel"
               inputMode="tel"
+              iconeEsquerda={<HiOutlinePhone />}
               value={field.value ?? ''}
               onBlur={field.onBlur}
               onChange={(evento) =>
@@ -113,6 +128,7 @@ export function Etapa1Dados() {
               label="CPF"
               placeholder="000.000.000-00"
               inputMode="numeric"
+              iconeEsquerda={<HiOutlineIdentification />}
               value={field.value ?? ''}
               onBlur={field.onBlur}
               onChange={(evento) =>

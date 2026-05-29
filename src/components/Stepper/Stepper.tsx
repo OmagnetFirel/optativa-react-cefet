@@ -1,3 +1,5 @@
+import { FaCheck } from 'react-icons/fa6';
+
 import styles from './Stepper.module.css';
 
 export interface EtapaInfo {
@@ -40,19 +42,7 @@ export function Stepper({ etapas, atual, onSelecionarEtapa }: StepperProps) {
             >
               <span className={styles.indicador}>
                 {concluida ? (
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="14"
-                    height="14"
-                    aria-hidden
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
+                  <FaCheck size={12} aria-hidden />
                 ) : (
                   etapa.numero
                 )}

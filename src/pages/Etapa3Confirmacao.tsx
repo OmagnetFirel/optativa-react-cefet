@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { FaArrowLeft, FaCheck } from 'react-icons/fa6';
+import { HiOutlineCheckCircle, HiOutlinePencilSquare } from 'react-icons/hi2';
+import { LuPartyPopper } from 'react-icons/lu';
 import { useNavigate } from 'react-router-dom';
 
 import { Button } from '../components/Button';
@@ -73,24 +76,18 @@ export function Etapa3Confirmacao() {
         rodape={
           <>
             <span />
-            <Button onClick={aoNovaInscricao}>Fazer nova inscrição</Button>
+            <Button
+              onClick={aoNovaInscricao}
+              iconeEsquerda={<LuPartyPopper />}
+            >
+              Fazer nova inscrição
+            </Button>
           </>
         }
       >
         <div className={styles.sucesso}>
           <div className={styles.iconeSucesso} aria-hidden>
-            <svg
-              viewBox="0 0 24 24"
-              width="32"
-              height="32"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
+            <HiOutlineCheckCircle size={36} />
           </div>
           <div>
             <p className={styles.sucessoTitulo}>
@@ -134,10 +131,16 @@ export function Etapa3Confirmacao() {
       subtitulo="Revise as informações abaixo. Se algo estiver incorreto, volte para a etapa correspondente."
       rodape={
         <>
-          <Button variante="secundaria" onClick={aoVoltar}>
+          <Button
+            variante="secundaria"
+            onClick={aoVoltar}
+            iconeEsquerda={<FaArrowLeft />}
+          >
             Voltar
           </Button>
-          <Button onClick={aoConfirmar}>Confirmar inscrição</Button>
+          <Button onClick={aoConfirmar} iconeEsquerda={<FaCheck />}>
+            Confirmar inscrição
+          </Button>
         </>
       }
     >
@@ -169,7 +172,8 @@ function SecaoResumo({ titulo, itens, onEditar }: SecaoResumoProps) {
       <header className={styles.secaoCabecalho}>
         <h3 className={styles.secaoTitulo}>{titulo}</h3>
         <button type="button" className={styles.editar} onClick={onEditar}>
-          Editar
+          <HiOutlinePencilSquare aria-hidden />
+          <span>Editar</span>
         </button>
       </header>
       <dl className={styles.lista}>

@@ -2,14 +2,15 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       circle at top right,
-      rgba(99, 102, 241, 0.12),
+      rgba(229, 9, 20, 0.18),
       transparent 45%
     ),
     radial-gradient(
       circle at bottom left,
-      rgba(14, 165, 233, 0.1),
+      rgba(229, 9, 20, 0.08),
       transparent 50%
     ),
     var(--cor-fundo);
@@ -17,15 +18,15 @@
 
 .header {
   border-bottom: 1px solid var(--cor-borda);
-  background-color: var(--cor-superficie-translucida);
+  background-color: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .headerConteudo {
-  max-width: 880px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.5rem;
 }
 
 .brand {
@@ -34,30 +35,46 @@
   gap: 0.875rem;
 }
 
+.brandLogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-primaria);
+  filter: drop-shadow(0 4px 12px rgba(229, 9, 20, 0.45));
+}
+
+.brandDivisor {
+  width: 1px;
+  height: 28px;
+  background-color: var(--cor-borda-forte);
+}
+
 .brandIcone {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 14px;
-  background: linear-gradient(
-    135deg,
-    var(--cor-primaria) 0%,
-    var(--cor-primaria-hover) 100%
-  );
-  color: #ffffff;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background-color: var(--cor-superficie-input);
+  color: #61dafb;
   flex: 0 0 auto;
-  box-shadow: 0 12px 24px -12px var(--cor-primaria-sombra);
+  border: 1px solid var(--cor-borda);
+}
+
+.brandTextos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .brandTexto {
   margin: 0;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--cor-texto-suave);
+  color: var(--cor-primaria);
 }
 
 .brandTitulo {
@@ -86,7 +103,7 @@
   background-color: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
   border-radius: 16px;
-  box-shadow: 0 12px 32px -24px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
 }
 
 .footer {
@@ -95,7 +112,7 @@
   color: var(--cor-texto-suave);
   font-size: 0.8125rem;
   border-top: 1px solid var(--cor-borda);
-  background-color: var(--cor-superficie-translucida);
+  background-color: rgba(0, 0, 0, 0.6);
 }
 
 @media (max-width: 560px) {
@@ -107,5 +124,11 @@
   }
   .brandTitulo {
     font-size: 1rem;
+  }
+  .brandDivisor {
+    display: none;
+  }
+  .brandIcone {
+    display: none;
   }
 }

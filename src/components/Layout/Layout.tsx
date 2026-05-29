@@ -1,5 +1,6 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
+import { FaReact } from 'react-icons/fa6';
 
 import { Stepper, type EtapaInfo } from '../Stepper';
 import { useInscricao } from '../../contexts/useInscricao';
@@ -41,35 +42,9 @@ export function Layout() {
         <div className={styles.headerConteudo}>
           <div className={styles.brand}>
             <span className={styles.brandIcone} aria-hidden>
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="2" />
-                <ellipse cx="12" cy="12" rx="10" ry="4" />
-                <ellipse
-                  cx="12"
-                  cy="12"
-                  rx="10"
-                  ry="4"
-                  transform="rotate(60 12 12)"
-                />
-                <ellipse
-                  cx="12"
-                  cy="12"
-                  rx="10"
-                  ry="4"
-                  transform="rotate(-60 12 12)"
-                />
-              </svg>
+              <FaReact size={22} />
             </span>
-            <div>
+            <div className={styles.brandTextos}>
               <p className={styles.brandTexto}>Inscrições · 2026</p>
               <h1 className={styles.brandTitulo}>
                 Curso de React para Iniciantes
@@ -95,8 +70,7 @@ export function Layout() {
 
       <footer className={styles.footer}>
         <span>
-          Feito com React, TypeScript, React Hook Form, Zod e muito{' '}
-          <span aria-hidden>♥</span>
+          Feito por Victor Mouza
         </span>
       </footer>
     </div>
