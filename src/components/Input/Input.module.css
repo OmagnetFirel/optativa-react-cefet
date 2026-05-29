@@ -1,0 +1,74 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  letter-spacing: 0.01em;
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.875rem;
+  background-color: var(--cor-superficie-input);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.wrapper:focus-within {
+  border-color: var(--cor-primaria);
+  background-color: var(--cor-superficie);
+  box-shadow: 0 0 0 4px var(--cor-primaria-suave);
+}
+
+.wrapperErro {
+  border-color: var(--cor-erro);
+}
+
+.wrapperErro:focus-within {
+  border-color: var(--cor-erro);
+  box-shadow: 0 0 0 4px var(--cor-erro-suave);
+}
+
+.icone {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cor-texto-suave);
+  font-size: 1rem;
+}
+
+.input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.875rem 0;
+  font-size: 1rem;
+  color: var(--cor-texto);
+  font-family: inherit;
+  min-width: 0;
+}
+
+.input::placeholder {
+  color: var(--cor-texto-placeholder);
+}
+
+.mensagemErro {
+  color: var(--cor-erro);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.dica {
+  color: var(--cor-texto-suave);
+  font-size: 0.8125rem;
+}

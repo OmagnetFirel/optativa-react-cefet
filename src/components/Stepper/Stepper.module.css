@@ -1,0 +1,129 @@
+.stepper {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.etapa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.botao {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  cursor: not-allowed;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+.etapa:not(.etapaAtiva) .botao:not(:disabled) {
+  cursor: pointer;
+}
+
+.botao:focus-visible {
+  outline: none;
+}
+
+.botao:focus-visible .indicador {
+  box-shadow: 0 0 0 4px var(--cor-primaria-suave);
+}
+
+.indicador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid var(--cor-borda-forte);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto-suave);
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex: 0 0 auto;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.titulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.descricao {
+  font-size: 0.75rem;
+  color: var(--cor-texto-placeholder);
+  white-space: nowrap;
+}
+
+.etapaAtiva .indicador {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.etapaAtiva .titulo {
+  color: var(--cor-texto);
+}
+
+.etapaConcluida .indicador {
+  background-color: var(--cor-sucesso);
+  border-color: var(--cor-sucesso);
+  color: #ffffff;
+}
+
+.etapaConcluida .titulo {
+  color: var(--cor-texto);
+}
+
+.linha {
+  flex: 1;
+  height: 2px;
+  background-color: var(--cor-borda);
+  margin: 0 0.875rem;
+  border-radius: 2px;
+  transition: background-color 0.3s ease;
+}
+
+.linhaConcluida {
+  background-color: var(--cor-sucesso);
+}
+
+@media (max-width: 720px) {
+  .descricao {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .titulo {
+    display: none;
+  }
+  .botao {
+    gap: 0;
+  }
+}

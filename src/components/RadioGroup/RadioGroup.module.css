@@ -1,0 +1,115 @@
+.fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.legend {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  letter-spacing: 0.01em;
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.grid[data-colunas='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid[data-colunas='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid[data-colunas='4'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .grid[data-colunas='3'],
+  .grid[data-colunas='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .grid[data-colunas='2'],
+  .grid[data-colunas='3'],
+  .grid[data-colunas='4'] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.opcao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1rem 1.125rem;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 14px;
+  background-color: var(--cor-superficie-input);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    box-shadow 0.15s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.opcao:hover {
+  border-color: var(--cor-primaria);
+  background-color: var(--cor-superficie);
+}
+
+.opcao:focus-within {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 4px var(--cor-primaria-suave);
+}
+
+.opcaoSelecionada {
+  border-color: var(--cor-primaria);
+  background-color: var(--cor-primaria-suave);
+  box-shadow: 0 0 0 1px var(--cor-primaria) inset;
+}
+
+.opcaoErro {
+  border-color: var(--cor-erro);
+}
+
+.radioOculto {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.icone {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.rotulo {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.descricao {
+  font-size: 0.8125rem;
+  color: var(--cor-texto-suave);
+}
+
+.mensagemErro {
+  color: var(--cor-erro);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}

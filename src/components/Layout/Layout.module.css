@@ -1,0 +1,111 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(
+      circle at top right,
+      rgba(99, 102, 241, 0.12),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(14, 165, 233, 0.1),
+      transparent 50%
+    ),
+    var(--cor-fundo);
+}
+
+.header {
+  border-bottom: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie-translucida);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.headerConteudo {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.brandIcone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    var(--cor-primaria) 0%,
+    var(--cor-primaria-hover) 100%
+  );
+  color: #ffffff;
+  flex: 0 0 auto;
+  box-shadow: 0 12px 24px -12px var(--cor-primaria-sombra);
+}
+
+.brandTexto {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.brandTitulo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+  letter-spacing: -0.01em;
+}
+
+.main {
+  flex: 1;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.stepperBox {
+  padding: 1rem 1.25rem;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px -24px rgba(15, 23, 42, 0.2);
+}
+
+.footer {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-size: 0.8125rem;
+  border-top: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie-translucida);
+}
+
+@media (max-width: 560px) {
+  .main {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .headerConteudo {
+    padding: 1rem;
+  }
+  .brandTitulo {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,119 @@
+.secoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.secao {
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--cor-superficie-input);
+}
+
+.secaoCabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.secaoTitulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+  letter-spacing: 0.01em;
+}
+
+.editar {
+  background: none;
+  border: none;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease;
+}
+
+.editar:hover {
+  background-color: var(--cor-primaria-suave);
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem 1.5rem;
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.itemRotulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.itemValor {
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  margin: 0;
+  word-break: break-word;
+}
+
+.sucesso {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background-color: var(--cor-sucesso-suave);
+  border: 1px solid var(--cor-sucesso);
+  border-radius: 14px;
+}
+
+.iconeSucesso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--cor-sucesso);
+  color: #ffffff;
+  flex: 0 0 auto;
+}
+
+.sucessoTitulo {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.sucessoTexto {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  line-height: 1.5;
+  font-size: 0.9375rem;
+}
